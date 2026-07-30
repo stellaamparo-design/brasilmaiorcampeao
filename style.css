@@ -1,0 +1,299 @@
+/*importação das fontes*/
+@font-face {
+    font-family: 'titulo principal';
+    src: url('WorldChampionship_PERSONAL_USE_ONLY-Regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'titulos';
+    src: url('Heavitas.ttf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'texto';
+    src: url('Coolvetica\ Rg.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+:root {
+    --branco: #FFFFFF;
+    --texto-detalhe: #333333;
+    --cabeçalho-e-rodapé: #009739;
+    --botões-e-destaques: #FEDD00;
+    --títulos: #002776;
+    --fonteprincipal: 'titulo principal';
+    --fontetitulos: 'titulos';
+    --fontetexto: 'texto';
+    }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html{
+    scroll-behavior: smooth;
+}
+body {
+    background-color: var(--branco);
+    color: var(--texto-detalhe);   
+}
+h1{
+    color: var(--branco);
+    font-size: 2rem;
+    margin-bottom: 10px;
+    font-family: var(--fonteprincipal);
+    animation: anima-texto 2s ease;
+}
+h1:hover{
+    color: #002776;
+    transition: color 0.3s ease;
+    transition: font-size 0.3s ease;
+    font-size: 2.8rem;
+}
+h2{
+    color: var(--títulos);
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 10px;
+    font-family: var(--fontetitulos);
+    
+}
+p{
+    font-size: 1rem;
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    font-family: var(--fontetexto);
+}
+.texto-inicio{
+    color: var(--branco);
+    font-size: 1.5rem;
+}
+.texto-inicio:hover{
+    color: #007627;
+    transition: color 0.3s ease;
+    transition: font-size 0.3s ease;
+    font-size: 1.8rem;
+}
+nav a{
+    text-decoration: none;
+    color: var(--botões-e-destaques);
+    font-family: var(--fontetexto);
+    font-size: 1.2rem;
+}
+nav a:hover {
+    color: var(--títulos);
+    transition: color 0.3s ease;
+    font-size: 1.5rem;
+}
+img{
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 50%;
+    border-radius: 10px;
+    border: 5px solid #FEDD00;
+    image-rendering: pixelated;
+}
+img:hover{
+    border-color: #009739;
+    transition: border-color 0.3s ease;
+    transition: transform 0.3s ease;
+    transform: scale(1.05);
+}
+
+
+/*teste
+.s1958 {
+    display: flex; 
+    align-items: center; 
+    gap: 20px; 
+}
+.img {
+    max-width: 200px; 
+    height: auto;
+}
+*/
+
+footer{
+    background-color: var(--cabeçalho-e-rodapé);
+    color: var(--branco);
+    text-align: center;
+    padding: 10px 0;
+    font-family: var(--fontetexto);
+}
+/*parallaxsss*/
+.inicio{
+    background-image: url('header.jpeg');
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    min-height: 100vh;
+}
+/*modal*/
+.modal-container {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* MUDOU AQUI: Usando preto com 70% de transparência (rgba) para o fundo ficar escurecido, mas visível */
+    background-color: rgba(0, 0, 0, 0.7); 
+    justify-content: center;
+    align-items: center;
+    /* MUDOU AQUI: z-index maior que o do menu (1000) para o modal ficar na frente de tudo */
+    z-index: 2000; 
+}
+
+.modal-container:target {
+    display: flex;
+}
+
+.modal-conteudo {
+    background-color: #ffffff; /* Fundo da caixinha branco */
+    padding: 30px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); /* Uma sombrinha de leve na caixinha */
+}
+
+.btn-fechar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: #333333; /* MUDOU AQUI: De branco para cinza escuro para você enxergar o X */
+    font-size: 2rem;
+    text-decoration: none;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.btn-fechar:hover {
+    color: var(--títulos); /* Fica azul quando passa o mouse */
+}
+/*.curiosidades{
+    padding: 10px 20px;
+    background-color: #FEDD00;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    text-decoration: none; 
+    display: inline-block;
+    transition: all 0.3s ease;
+}*/
+/*menu*/
+.menu {
+    background-color: var(--cabeçalho-e-rodapé);
+    border-bottom: 2px solid var(--cabeçalho-e-rodapé);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 50px;
+    display: flex;
+    justify-content:flex-end;
+    align-items: center;
+    padding: 0 40px;
+    z-index: 1000;
+}
+.brasil{
+    font-family: var(--fontetexto);
+    color: var(--botões-e-destaques);
+    font-size: 1.2rem;
+    margin-right: auto;
+}
+.brasil:hover{
+    color: var(--títulos);
+    transition: color 0.3s ease;
+    font-size: 1.5rem;
+}
+/* incremento*/
+/* 1. Alinha os elementos (imagem e textos) pelo topo */
+.s1958, .s1962, .s1970, .s1994, .s2002 {
+    display: flex;
+    align-items: flex-start;  /* MUDOU AQUI: Alinha todo o conteúdo com a borda superior da imagem */
+    gap: 30px;                 /* Mantém o espaçamento entre a imagem e o texto */
+    padding: 40px 20px;     
+    scroll-margin-top: 60px; /* Cria uma folga para o menu fixo não cobrir o título */
+}   
+
+/* 2. Mantém o controle do tamanho das imagens */
+.s1958 img, .s1962 img, .s1970 img, .s1994 img, .s2002 img {
+    max-width: 40%;            
+    height: auto;              
+    border-radius: 8px;        
+}
+
+/* 3. Ajusta a caixa de texto para alinhar tudo à esquerda */
+.textos-das-secoes {
+    flex: 1;                   
+    display: flex;
+    flex-direction: column;    
+    justify-content: flex-start; /* MUDOU AQUI: Garante o alinhamento no topo */
+}
+
+/* 4. Alinha o título H2 à esquerda (alinhado com o início do parágrafo) */
+.textos-das-secoes h2 {
+    text-align: left;          /* MUDOU AQUI: De 'center' para 'left' */
+    margin-top: 0;             /* Remove espaços extras no topo para alinhar com a imagem */
+    margin-bottom: 15px;       
+    font-size: 2.5rem;         /* Aumenta o tamanho do título para se destacar */
+}
+
+/* 5. Ajusta o texto para quebrar em cerca de 3 a 4 linhas */
+.textos-das-secoes p {
+    text-align: left;
+    font-size: 1.6rem;         /* MUDOU AQUI: Aumentamos o tamanho da letra para encorpar o texto */
+    line-height: 1.4;          /* Ajusta o espaçamento entre as linhas */
+    max-width: 90%;            /* Limita um pouco a largura máxima para forçar a quebra em menos linhas */
+}
+/*invenção de moda*/
+.curiosidades {
+    background-color: var(--botões-e-destaques);
+    color: var(--branco);
+    padding: 15px 32px; /* Espaçamento interno */
+    font-size: 1rem; /* Tamanho da fonte */
+    font-family: var(--fontetexto);
+    border: none; /* Remove borda padrão */
+    border-radius: 8px; /* Cantos arredondados */
+    cursor: pointer; /* Muda o cursor para uma mãozinha */
+    text-decoration: none; /* ADICIONADO AQUI para remover o sublinhado do link */
+    display: inline-block;
+    transition: all 0.3s ease; /* Transição suave */
+
+}
+.curiosidades:hover{
+    background-color: var(--cabeçalho-e-rodapé);
+    color: var(--títulos);
+    transition: color 0.3s ease;
+    font-size: 1.2rem;
+    padding: 18px 35px;
+}
+/*animação*/
+
+@keyframes anima-texto {
+  0% {
+    letter-spacing: 1em;
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.6;
+  }
+  100% {
+    letter-spacing: normal;
+    opacity: 1;
+  }
+}
