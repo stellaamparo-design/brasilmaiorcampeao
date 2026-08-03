@@ -182,7 +182,7 @@ footer{
 }
 
 .btn-fechar:hover {
-    color: var(--títulos); /* Fica azul quando passa o mouse */
+    color: #FEDD00; 
 }
 /*.curiosidades{
     padding: 10px 20px;
@@ -207,6 +207,7 @@ footer{
     justify-content:flex-end;
     align-items: center;
     padding: 0 40px;
+    gap: 5px; /* Adiciona um espaço de 25px entre CADA item do menu */
     z-index: 1000;
 }
 .brasil{
@@ -282,6 +283,28 @@ footer{
     font-size: 1.2rem;
     padding: 18px 35px;
 }
+/*botao*/
+/* Estilo do Botão de Música no Modal */
+.musica {
+    background-color: var(--botões-e-destaques); 
+    color: var(--títulos);             /* Texto branco */
+    text-decoration: none;            /* Remove o sublinhado do link */
+    padding: 12px 20px;               /* Espaçamento interno (altura e largura) */
+    font-family: var(--fontetexto);  /* Fonte padrão do site */
+    font-size: 0.95rem;               /* Tamanho de fonte ideal para caber no modal */
+    border-radius: 6px;               /* Borda levemente arredondada */
+    display: inline-block;            /* Permite aplicar margens, padding e altura corretos */
+    margin-top: 15px;                 /* Separa o botão do texto da curiosidade */
+    box-shadow: 0 4px 10px #002776;
+    transition: all 0.3s ease;       /* Suaviza as transformações de hover */
+    max-width: 100%;                  /* Impede que o botão saia da caixa */
+}
+
+/* Efeito de passar o mouse (Hover) */
+.musica:hover {
+    transform: translateY(-2px);                /* Eleva o botão levemente */
+}
+
 /*animação*/
 
 @keyframes anima-texto {
