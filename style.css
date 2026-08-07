@@ -68,6 +68,11 @@ p{
     margin-bottom: 20px;
     font-family: var(--fontetexto);
 }
+/*algo novo*/
+p::selection{
+    background-color: var(--botões-e-destaques);
+    color: var(--texto-detalhes);
+}
 .texto-inicio{
     color: var(--branco);
     font-size: 1.5rem;
